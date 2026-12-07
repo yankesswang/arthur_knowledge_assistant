@@ -37,8 +37,19 @@ node_modules/
 /tools/x-article-in-obsidian-built/
 /tools/substack-in-obsidian-built/
 
-# === Horizon digest（vendored 上游 + .venv + 每日產出資料，共 ~870M）===
-digest/ai/horizon/
+# === Horizon digest（vendored 上游 + .venv + 每日產出資料）===
+# digest/ai/horizon 程式碼進版控；只排除 venv、每日產出與私人素材
+digest/ai/horizon/.venv/
+digest/ai/horizon/data/*
+!digest/ai/horizon/data/config.json
+!digest/ai/horizon/data/config.example.json
+!digest/ai/horizon/data/presets.json
+digest/ai/horizon/.env*
+!digest/ai/horizon/.env.example
+digest/ai/horizon/linkedin_voice/
+digest/ai/horizon/docs/_posts/
+digest/ai/horizon/docs/feed-*.xml
+digest/ai/horizon/.pytest_cache/
 digest/stock/horizon/
 
 # === Generated output / runtime data ===

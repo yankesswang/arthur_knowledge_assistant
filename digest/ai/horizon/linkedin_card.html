@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- LinkedIn 圖卡：linkedin.py 用 Playwright 開這頁、注入 window.CARD 後截 1080×1350 -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    --bg: #0d1412;
+    --ink: #f2f6f4;
+    --body: rgba(232, 241, 237, 0.78);
+    --muted: rgba(232, 241, 237, 0.48);
+    --rule: rgba(219, 235, 229, 0.14);
+    --accent: #37d6b2;
+    background:
+      radial-gradient(1100px 700px at 100% 0%, rgba(55, 214, 178, 0.13), transparent 60%),
+      linear-gradient(rgba(219, 235, 229, 0.035) 1px, transparent 1px) 0 0 / 100% 54px,
+      var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "SF Pro Display", "PingFang TC", "Heiti TC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.zh { font-family: "PingFang TC", system-ui, "Heiti TC", sans-serif; }
+  .card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 92px 88px 76px; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .kicker {
+    display: flex; align-items: center; gap: 16px;
+    font: 600 26px/1 "SF Mono", Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+  }
+  .kicker::before { content: ""; width: 44px; height: 6px; border-radius: 3px; background: var(--accent); }
+  .source { font-size: 24px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46%; }
+
+  .main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 56px; overflow: hidden; }
+  .title { font-size: 76px; font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+  body.zh .title { line-height: 1.28; letter-spacing: 0; }
+
+  .stat { padding-left: 32px; border-left: 6px solid var(--accent); }
+  .stat-num { font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat-label { margin-top: 16px; font-size: 32px; line-height: 1.35; color: var(--body); }
+
+  .points { list-style: none; display: flex; flex-direction: column; gap: 26px; }
+  .points li { display: flex; gap: 26px; align-items: baseline; font-size: 36px; line-height: 1.38; color: var(--ink); }
+  .points li span { flex: 0 0 auto; font: 600 26px/1 "SF Mono", Menlo, monospace; color: var(--accent); }
+
+  /* 沒有亮點數字：標題放大、重點改成有分隔線的大字清單，撐滿版面 */
+  body.no-stat .main { gap: 72px; }
+  body.no-stat .title { font-size: 104px; }
+  body.zh.no-stat .title { font-size: 96px; }
+  body.no-stat .points { gap: 0; }
+  body.no-stat .points li { padding: 30px 0; border-top: 1px solid var(--rule); font-size: 42px; }
+  body.no-stat .points li span { font-size: 30px; }
+
+  .foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding-top: 34px; border-top: 1px solid var(--rule);
+    font-size: 26px; color: var(--muted);
+  }
+  .who { display: flex; align-items: center; gap: 18px; color: var(--ink); font-weight: 600; }
+  .avatar {
+    width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--bg); font-weight: 800; font-size: 24px; letter-spacing: 0.02em;
+  }
+  .who small { display: block; margin-top: 4px; font-size: 21px; font-weight: 400; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top"><div class="kicker" id="kicker"></div><div class="source" id="source"></div></div>
+  <div class="main" id="main">
+    <h1 class="title" id="title"></h1>
+    <div class="stat" id="stat"><div class="stat-num" id="statNum"></div><div class="stat-label" id="statLabel"></div></div>
+    <ol class="points" id="points"></ol>
+  </div>
+  <div class="foot">
+    <div class="who"><div class="avatar">AW</div><div><span id="author"></span><small id="tagline"></small></div></div>
+    <div id="date"></div>
+  </div>
+</div>
+<script>
+  // 內容一律用 textContent 塞，不拼 HTML
+  function render(c) {
+    const $ = (id) => document.getElementById(id);
+    if (c.lang === 'zh') document.body.classList.add('zh');
+    $('kicker').textContent = c.kicker || '';
+    $('source').textContent = c.source ? (c.lang === 'zh' ? '來源：' : 'Source: ') + c.source : '';
+    $('title').textContent = c.title || '';
+    if (c.stat) { $('statNum').textContent = c.stat; $('statLabel').textContent = c.stat_label || ''; }
+    else { $('stat').remove(); document.body.classList.add('no-stat'); }
+    (c.points || []).slice(0, 3).forEach((p, i) => {
+      const li = document.createElement('li');
+      const n = document.createElement('span');
+      n.textContent = String(i + 1).padStart(2, '0');
+      li.append(n, document.createTextNode(p));
+      $('points').append(li);
+    });
+    $('author').textContent = c.author || 'Arthur Wang';
+    $('tagline').textContent = c.tagline || '';
+    $('date').textContent = c.date || '';
+
+    // 字太多就逐步縮：先縮標題、再縮數字與重點，直到不溢出
+    const main = $('main');
+    const big = !c.stat;
+    const shrink = [['title', big ? 104 : 76, 52], ['statNum', 120, 84], ['points', big ? 42 : 36, 28]];
+    for (let step = 0; step < 24 && main.scrollHeight > main.clientHeight; step++) {
+      const [id, max, min] = shrink[step % 3];
+      const el = $(id);
+      if (!el) continue;
+      const target = id === 'points' ? el.querySelectorAll('li') : [el];
+      target.forEach((t) => {
+        const cur = parseFloat(getComputedStyle(t).fontSize);
+        if (cur > min) t.style.fontSize = Math.max(min, cur - (max - min) / 6) + 'px';
+      });
+    }
+    document.body.dataset.ready = '1';
+  }
+  if (window.CARD) render(window.CARD);
+</script>
+</body>
+</html>

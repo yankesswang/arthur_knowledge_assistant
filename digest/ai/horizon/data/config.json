@@ -1,0 +1,477 @@
+{
+  "version": "1.0",
+  "ai": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "api_key_env": "OPENAI_API_KEY",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "analysis_concurrency": 3,
+    "enrichment_concurrency": 2,
+    "languages": [
+      "zh-tw"
+    ]
+  },
+  "sources": {
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 30,
+      "min_score": 100
+    },
+    "reddit": {
+      "enabled": true,
+      "subreddits": [
+        {
+          "subreddit": "MachineLearning",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 50
+        },
+        {
+          "subreddit": "LocalLLaMA",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 30
+        },
+        {
+          "subreddit": "SideProject",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 20
+        },
+        {
+          "subreddit": "ClaudeAI",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 30
+        },
+        {
+          "subreddit": "ChatGPTCoding",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 15,
+          "min_score": 20
+        },
+        {
+          "subreddit": "vibecoding",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 20
+        },
+        {
+          "subreddit": "selfhosted",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 80
+        },
+        {
+          "subreddit": "MLOps",
+          "enabled": true,
+          "sort": "hot",
+          "time_filter": "day",
+          "fetch_limit": 10,
+          "min_score": 10
+        }
+      ],
+      "users": [],
+      "fetch_comments": 3
+    },
+    "rss": [
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/atom/everything/",
+        "enabled": true,
+        "category": "ai-tools"
+      },
+      {
+        "name": "seangoedecke",
+        "url": "https://www.seangoedecke.com/rss.xml",
+        "enabled": true,
+        "category": "ai-tools"
+      },
+      {
+        "name": "Product Hunt",
+        "url": "https://www.producthunt.com/feed",
+        "enabled": true,
+        "category": "product"
+      },
+      {
+        "name": "geohot",
+        "url": "https://geohot.github.io/blog/feed.xml",
+        "enabled": true,
+        "category": "ai-ml"
+      },
+      {
+        "name": "gwern",
+        "url": "https://gwern.substack.com/feed",
+        "enabled": true,
+        "category": "ai-ml"
+      },
+      {
+        "name": "minimaxir",
+        "url": "https://minimaxir.com/index.xml",
+        "enabled": true,
+        "category": "ai-ml"
+      },
+      {
+        "name": "worksonmymachine",
+        "url": "https://worksonmymachine.substack.com/feed",
+        "enabled": true,
+        "category": "ai-tools"
+      },
+      {
+        "name": "abortretry.fail",
+        "url": "https://www.abortretry.fail/feed",
+        "enabled": true,
+        "category": "engineering"
+      },
+      {
+        "name": "jayd.ml",
+        "url": "https://jayd.ml/feed.xml",
+        "enabled": true,
+        "category": "ai-ml"
+      },
+      {
+        "name": "philiplaine",
+        "url": "https://philiplaine.com/index.xml",
+        "enabled": true,
+        "category": "engineering"
+      },
+      {
+        "name": "Anthropic News",
+        "url": "https://rsshub.rssforever.com/anthropic/news",
+        "enabled": true,
+        "category": "official"
+      },
+      {
+        "name": "Anthropic Engineering",
+        "url": "https://rsshub.rssforever.com/anthropic/engineering",
+        "enabled": true,
+        "category": "official"
+      },
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "category": "official"
+      },
+      {
+        "name": "Google Research",
+        "url": "https://research.google/blog/rss/",
+        "enabled": true,
+        "category": "official"
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "enabled": true,
+        "category": "official"
+      },
+      {
+        "name": "Meta AI Engineering",
+        "url": "https://engineering.fb.com/category/ml-applications/feed/",
+        "enabled": true,
+        "category": "official"
+      },
+      {
+        "name": "NVIDIA Developer",
+        "url": "https://developer.nvidia.com/blog/feed/",
+        "enabled": true,
+        "category": "official"
+      },
+      {
+        "name": "Cohere Blog",
+        "url": "https://txt.cohere.com/rss/",
+        "enabled": true,
+        "category": "official"
+      },
+      {
+        "name": "LangChain Blog",
+        "url": "https://blog.langchain.dev/rss.xml",
+        "enabled": true,
+        "category": "agent"
+      },
+      {
+        "name": "Cloudflare AI",
+        "url": "https://blog.cloudflare.com/tag/ai/rss",
+        "enabled": true,
+        "category": "engineering"
+      },
+      {
+        "name": "vLLM releases",
+        "url": "https://github.com/vllm-project/vllm/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "SGLang releases",
+        "url": "https://github.com/sgl-project/sglang/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "Ollama releases",
+        "url": "https://github.com/ollama/ollama/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "LangGraph releases",
+        "url": "https://github.com/langchain-ai/langgraph/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "Unsloth releases",
+        "url": "https://github.com/unslothai/unsloth/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "AutoGen releases",
+        "url": "https://github.com/microsoft/autogen/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "browser-use releases",
+        "url": "https://github.com/browser-use/browser-use/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "Cursor Changelog",
+        "url": "https://changelog.cursor.com/rss",
+        "enabled": true,
+        "category": "agent"
+      },
+      {
+        "name": "Sourcegraph Blog",
+        "url": "https://sourcegraph.com/blog/rss.xml",
+        "enabled": true,
+        "category": "agent"
+      },
+      {
+        "name": "Aider Blog",
+        "url": "https://aider.chat/feed.xml",
+        "enabled": true,
+        "category": "agent"
+      },
+      {
+        "name": "OpenCode releases",
+        "url": "https://github.com/sst/opencode/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "Cline releases",
+        "url": "https://github.com/cline/cline/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "Roo Code releases",
+        "url": "https://github.com/RooVetGit/Roo-Code/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "Continue releases",
+        "url": "https://github.com/continuedev/continue/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "LlamaIndex releases",
+        "url": "https://github.com/run-llama/llama_index/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "Composio releases",
+        "url": "https://github.com/composiohq/composio/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "Mastra releases",
+        "url": "https://github.com/mastra-ai/mastra/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "Pydantic AI releases",
+        "url": "https://github.com/pydantic/pydantic-ai/releases.atom",
+        "enabled": true,
+        "category": "releases"
+      },
+      {
+        "name": "Claude Code releases",
+        "url": "https://github.com/anthropics/claude-code/releases.atom",
+        "enabled": true,
+        "category": "releases",
+        "max_items": 5
+      },
+      {
+        "name": "OpenAI Agents SDK releases",
+        "url": "https://github.com/openai/openai-agents-python/releases.atom",
+        "enabled": true,
+        "category": "releases",
+        "max_items": 5
+      },
+      {
+        "name": "Anyscale Blog",
+        "url": "https://www.anyscale.com/blog/rss.xml",
+        "enabled": true,
+        "category": "engineering"
+      },
+      {
+        "name": "Replicate Blog",
+        "url": "https://replicate.com/blog/rss",
+        "enabled": true,
+        "category": "engineering"
+      },
+      {
+        "name": "AWS ML Blog",
+        "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+        "enabled": true,
+        "category": "official"
+      },
+      {
+        "name": "Google Cloud AI",
+        "url": "https://cloud.google.com/blog/products/ai-machine-learning/rss",
+        "enabled": true,
+        "category": "official"
+      },
+      {
+        "name": "Databricks Blog",
+        "url": "https://www.databricks.com/feed",
+        "enabled": true,
+        "category": "engineering"
+      },
+      {
+        "name": "Netflix TechBlog",
+        "url": "https://netflixtechblog.com/feed",
+        "enabled": true,
+        "category": "engineering"
+      },
+      {
+        "name": "Latent Space",
+        "url": "https://www.latent.space/feed",
+        "enabled": true,
+        "category": "ai-ml"
+      },
+      {
+        "name": "Pragmatic Engineer",
+        "url": "https://newsletter.pragmaticengineer.com/feed",
+        "enabled": true,
+        "category": "engineering"
+      },
+      {
+        "name": "Simon Willison Newsletter",
+        "url": "https://simonw.substack.com/feed",
+        "enabled": true,
+        "category": "ai-tools"
+      },
+      {
+        "name": "Lenny Newsletter",
+        "url": "https://www.lennysnewsletter.com/feed",
+        "enabled": true,
+        "category": "product"
+      },
+      {
+        "name": "Ahead of AI",
+        "url": "https://magazine.sebastianraschka.com/feed",
+        "enabled": true,
+        "category": "research"
+      },
+      {
+        "name": "Deep Learning Focus",
+        "url": "https://cameronrwolfe.substack.com/feed",
+        "enabled": true,
+        "category": "research"
+      },
+      {
+        "name": "Import AI",
+        "url": "https://importai.substack.com/feed",
+        "enabled": true,
+        "category": "ai-ml"
+      },
+      {
+        "name": "Interconnects",
+        "url": "https://www.interconnects.ai/feed",
+        "enabled": true,
+        "category": "research"
+      },
+      {
+        "name": "System Design Newsletter",
+        "url": "https://newsletter.systemdesign.one/feed",
+        "enabled": true,
+        "category": "engineering"
+      },
+      {
+        "name": "新智元",
+        "url": "https://wechat2rss.xlab.app/feed/ede30346413ea70dbef5d485ea5cbb95cca446e7.xml",
+        "enabled": true,
+        "category": "zh-media"
+      },
+      {
+        "name": "量子位",
+        "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
+        "enabled": true,
+        "category": "zh-media"
+      }
+    ],
+    "ossinsight": {
+      "enabled": true,
+      "period": "past_7_days",
+      "languages": [
+        "All"
+      ],
+      "keywords": [
+        "llm",
+        "agent",
+        "claude",
+        "ai",
+        "mcp"
+      ],
+      "min_stars": 20,
+      "max_items": 15
+    }
+  },
+  "filtering": {
+    "ai_score_threshold": 6.0,
+    "time_window_hours": 48
+  },
+  "profile": {
+    "focus": [
+      "AI Agent / Coding Agent 工程：agent harness、記憶架構、MCP、Claude Code、開發工具、工作流自動化",
+      "LLM 技術與論文：推論引擎、量化壓縮、訓練方法、模型評估、KV cache、arXiv 論文",
+      "AI 產業策略與大廠動態：重要模型發布、競爭格局、商業策略、創業與自動化服務信號"
+    ],
+    "deprioritize": [
+      "醫療 / 生技 / 製藥 / 生物化學（如 AI 診斷疾病、AI 化學家、生命科學 benchmark）",
+      "純硬體 / 半導體製程細節 / 材料科學（除非是 AI 訓練/推論基礎設施）"
+    ],
+    "notes": "讀者是 AI 工程師與內容創作者，重視可直接用於 agent/LLM 工程與產業判斷的內容；消費電子與一般資安維持正常評分。"
+  },
+  "output": {
+    "formats": [
+      "markdown"
+    ],
+    "directory": "output"
+  }
+}
