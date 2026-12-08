@@ -1,0 +1,25 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arthur.OS">
+  <defs>
+    <linearGradient id="aos-bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16181B"/>
+      <stop offset="1" stop-color="#0A0B0C"/>
+    </linearGradient>
+    <radialGradient id="aos-glow" cx="49" cy="45" r="11" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#25D0B6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#25D0B6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- OLED tile with a faint edge highlight -->
+  <rect x="0.5" y="0.5" width="63" height="63" rx="14.5" fill="url(#aos-bg)" stroke="#FFFFFF" stroke-opacity="0.10"/>
+
+  <!-- teal halo behind the accent dot -->
+  <circle cx="49" cy="45" r="11" fill="url(#aos-glow)"/>
+
+  <!-- geometric "A" (peak + crossbar), warm ink, round joins to match app icons -->
+  <path d="M17 46 L30 18 L43 46 M22.5 35 L37.5 35"
+        stroke="#F4F1EA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- the signature "." from Arthur.OS -->
+  <circle cx="49" cy="45" r="4" fill="#25D0B6"/>
+</svg>
